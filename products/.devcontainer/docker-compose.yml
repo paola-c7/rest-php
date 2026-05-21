@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # 1. Il server Web con PHP e i driver MySQL già pronti
+  web:
+    image: php:8.2-apache
+    restart: always
+    ports:
+      - "8000:80"
+    volumes:
+      - ..:/var/www/html
+    entrypoint:
+      - sh
+      - -c
+      - |
+        docker-php-ext-install pdo_mysql
+        apache2-foreground
+
+  # 2. Il server Database MySQL
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_DATABASE: 'shop_db'
+      MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+    ports:
+      - "3306:3306"
+
+  # 3. L'interfaccia phpMyAdmin
+  phpmyadmin:
+    image: phpmyadmin:latest
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: db
+      PMA_ARBITRARY: 1

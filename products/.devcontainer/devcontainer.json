@@ -1,0 +1,20 @@
+{
+    "name": "Ambiente PHP, MySQL e phpMyAdmin",
+    "dockerComposeFile": [
+        "docker-compose.yml"
+    ],
+    "service": "php_app",
+    "workspaceFolder": "/workspace",
+    "forwardPorts": [8000, 8080],
+    "portsAttributes": {
+        "8000": {
+            "label": "API PHP degli Studenti"
+        },
+        "8080": {
+            "label": "phpMyAdmin"
+        }
+    },
+    "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+    }
+}
